@@ -1,0 +1,7 @@
+name: StaffChat
+version: '${version}'
+description: 'Marko_Nes | Discord: whymarko'
+main: me.markones.staffchat.StaffChatPlugin
+api-version: '1.21.11'
+authors:
+  - whymarko
