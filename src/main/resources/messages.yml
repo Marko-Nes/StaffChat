@@ -1,0 +1,42 @@
+# ==============================================================================
+# StaffChat - messages.yml
+# Author: whymarko (Marko-Nes) | Discord: whymarko
+#
+# Formatting uses MiniMessage (Paper's built-in color/style format):
+#   Colors:     <red>, <dark_red>, <green>, <yellow>, <gold>, <aqua>, <gray>, <white>
+#   Hex colors: <#FF5555>, <#AA0000>, <#00FFAA>
+#   Styles:     <bold>...</bold>, <italic>...</italic>, <underlined>...</underlined>
+#   Gradients:  <gradient:#FF5555:#AA0000>TEXT</gradient>
+#
+# Available placeholders:
+#   <prefix>   - The channel prefix defined below
+#   <player>   - The sender's name (format only)
+#   <message>  - The message text (format only, always treated as plain text)
+#
+# Run /screload after editing this file to apply changes without restarting.
+# ==============================================================================
+
+staff:
+  prefix: "<red><bold>STAFFCHAT</bold></red>"
+  format: "<prefix><dark_gray> » </dark_gray><white><player></white><gray>: </gray><white><message></white>"
+  enabled: "<prefix><dark_gray> » </dark_gray><green>You are now sending messages in Staff Chat. </green><gray>(Use /sc again to return to public chat)</gray>"
+  disabled: "<prefix><dark_gray> » </dark_gray><yellow>You have left Staff Chat and returned to public chat.</yellow>"
+  switched: "<prefix><dark_gray> » </dark_gray><green>Switched to Staff Chat. </green><gray>(Use /sc again to return to public chat)</gray>"
+  permission-revoked: "<prefix><dark_gray> » </dark_gray><red>Your Staff Chat permission was removed, so Staff Chat has been disabled.</red>"
+  no-permission: "<prefix><dark_gray> » </dark_gray><red>You do not have permission to use Staff Chat.</red>"
+  console-usage: "<prefix><dark_gray> » </dark_gray><yellow>Console cannot toggle chat. Use /sc <message> instead.</yellow>"
+
+admin:
+  prefix: "<dark_red><bold>ADMINCHAT</bold></dark_red>"
+  format: "<prefix><dark_gray> » </dark_gray><white><player></white><gray>: </gray><white><message></white>"
+  enabled: "<prefix><dark_gray> » </dark_gray><green>You are now sending messages in Admin Chat. </green><gray>(Use /ac again to return to public chat)</gray>"
+  disabled: "<prefix><dark_gray> » </dark_gray><yellow>You have left Admin Chat and returned to public chat.</yellow>"
+  switched: "<prefix><dark_gray> » </dark_gray><green>Switched to Admin Chat. </green><gray>(Use /ac again to return to public chat)</gray>"
+  permission-revoked: "<prefix><dark_gray> » </dark_gray><red>Your Admin Chat permission was removed, so Admin Chat has been disabled.</red>"
+  no-permission: "<prefix><dark_gray> » </dark_gray><red>You do not have permission to use Admin Chat.</red>"
+  console-usage: "<prefix><dark_gray> » </dark_gray><yellow>Console cannot toggle chat. Use /ac <message> instead.</yellow>"
+
+reload:
+  success: "<red><bold>STAFFCHAT</bold></red><dark_gray> » </dark_gray><green>Reloaded messages.yml successfully.</green>"
+  no-permission: "<red><bold>STAFFCHAT</bold></red><dark_gray> » </dark_gray><red>You do not have permission to reload StaffChat.</red>"
+  failed: "<red><bold>STAFFCHAT</bold></red><dark_gray> » </dark_gray><red>Failed to reload messages.yml. Check console for details.</red>"

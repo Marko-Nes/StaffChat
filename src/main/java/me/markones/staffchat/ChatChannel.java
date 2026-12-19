@@ -8,8 +8,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 
 public enum ChatChannel {
-    STAFF("staffchat.staff", "STAFFCHAT", "Staff Chat", "/sc", NamedTextColor.RED),
-    ADMIN("staffchat.admin", "ADMINCHAT", "Admin Chat", "/ac", NamedTextColor.DARK_RED);
+    STAFF("staffchat.staff", "staff", "STAFFCHAT", "Staff Chat", "/sc", NamedTextColor.RED),
+    ADMIN("staffchat.admin", "admin", "ADMINCHAT", "Admin Chat", "/ac", NamedTextColor.DARK_RED);
 
     private static final class Tokens {
         private static final Component SEPARATOR = Component.text(" \u00BB ", NamedTextColor.DARK_GRAY);
@@ -17,6 +17,7 @@ public enum ChatChannel {
     }
 
     private final String permission;
+    private final String configKey;
     private final String displayName;
     private final String primaryCommand;
     private final Component prefix;
@@ -27,8 +28,16 @@ public enum ChatChannel {
     private final Component noPermissionMessage;
     private final Component consoleUsageMessage;
 
-    ChatChannel(String permission, String prefixText, String displayName, String primaryCommand, NamedTextColor prefixColor) {
+    ChatChannel(
+            String permission,
+            String configKey,
+            String prefixText,
+            String displayName,
+            String primaryCommand,
+            NamedTextColor prefixColor
+    ) {
         this.permission = permission;
+        this.configKey = configKey;
         this.displayName = displayName;
         this.primaryCommand = primaryCommand;
         this.prefix = Component.text(prefixText, prefixColor, TextDecoration.BOLD);
@@ -64,6 +73,10 @@ public enum ChatChannel {
 
     public @NotNull String permission() {
         return this.permission;
+    }
+
+    public @NotNull String configKey() {
+        return this.configKey;
     }
 
     public @NotNull String displayName() {

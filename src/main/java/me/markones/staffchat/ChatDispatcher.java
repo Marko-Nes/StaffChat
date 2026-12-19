@@ -13,13 +13,23 @@ public final class ChatDispatcher {
 
     private final Supplier<? extends Collection<? extends CommandSender>> recipientsSupplier;
     private final @Nullable CommandSender consoleSender;
+    private final Supplier<MessagesConfig> messagesSupplier;
 
     public ChatDispatcher(
             @NotNull Supplier<? extends Collection<? extends CommandSender>> recipientsSupplier,
             @Nullable CommandSender consoleSender
     ) {
+        this(recipientsSupplier, consoleSender, MessagesConfig::defaults);
+    }
+
+    public ChatDispatcher(
+            @NotNull Supplier<? extends Collection<? extends CommandSender>> recipientsSupplier,
+            @Nullable CommandSender consoleSender,
+            @NotNull Supplier<MessagesConfig> messagesSupplier
+    ) {
         this.recipientsSupplier = Objects.requireNonNull(recipientsSupplier, "recipientsSupplier");
         this.consoleSender = consoleSender;
+        this.messagesSupplier = Objects.requireNonNull(messagesSupplier, "messagesSupplier");
     }
 
     public int dispatch(@NotNull ChatChannel channel, @NotNull String senderName, @NotNull Component message) {
@@ -27,7 +37,7 @@ public final class ChatDispatcher {
         Objects.requireNonNull(senderName, "senderName");
         Objects.requireNonNull(message, "message");
 
-        Component formatted = channel.formatMessage(senderName, message);
+        Component formatted = this.messagesSupplier.get().channel(channel).formatMessage(senderName, message);
         String requiredPermission = channel.permission();
 
         int delivered = 0;

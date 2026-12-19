@@ -10,15 +10,26 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public final class ChatListener implements Listener {
 
     private final ToggleManager toggleManager;
     private final ChatDispatcher dispatcher;
+    private final Supplier<MessagesConfig> messagesSupplier;
 
     public ChatListener(@NotNull ToggleManager toggleManager, @NotNull ChatDispatcher dispatcher) {
+        this(toggleManager, dispatcher, MessagesConfig::defaults);
+    }
+
+    public ChatListener(
+            @NotNull ToggleManager toggleManager,
+            @NotNull ChatDispatcher dispatcher,
+            @NotNull Supplier<MessagesConfig> messagesSupplier
+    ) {
         this.toggleManager = Objects.requireNonNull(toggleManager, "toggleManager");
         this.dispatcher = Objects.requireNonNull(dispatcher, "dispatcher");
+        this.messagesSupplier = Objects.requireNonNull(messagesSupplier, "messagesSupplier");
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -34,7 +45,7 @@ public final class ChatListener implements Listener {
 
         if (!player.hasPermission(channel.permission())) {
             this.toggleManager.clear(player.getUniqueId());
-            player.sendMessage(channel.permissionRevokedMessage());
+            player.sendMessage(this.messagesSupplier.get().channel(channel).permissionRevoked());
             return;
         }
 
